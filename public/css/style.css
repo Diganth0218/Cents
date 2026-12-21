@@ -3335,3 +3335,70 @@ img {
   padding-top: 12px;
   margin: 0;
 }
+
+/* Password requirements checklist (expands as the user types) */
+
+.password-requirements {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+
+.password-requirements.visible {
+  max-height: 190px;
+  opacity: 1;
+  margin: 2px 0 14px;
+}
+
+.password-requirements-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.password-requirements-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #9aa79d;
+  transition: color 0.25s ease;
+}
+
+.password-requirements-list li.met {
+  color: var(--forest);
+}
+
+.pw-req-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #c9d4c9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.password-requirements-list li.met .pw-req-icon {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+.password-match-warning {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #b03a2e;
+}
+
+.password-match-warning.match {
+  color: var(--forest);
+}

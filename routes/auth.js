@@ -56,6 +56,27 @@ const CODE_COOLDOWN_MS = 60 * 1000;
 const CODE_MAX_ATTEMPTS = 5;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Password policy: 8+ characters with upper, lower, digit and special.
+// Returns an error message naming the first missing requirement, or null.
+function passwordPolicyError(password, label = "Password") {
+  if (password.length < 8) {
+    return `${label} must contain at least 8 characters.`;
+  }
+  if (!/[A-Z]/.test(password)) {
+    return `${label} must contain at least one uppercase letter.`;
+  }
+  if (!/[a-z]/.test(password)) {
+    return `${label} must contain at least one lowercase letter.`;
+  }
+  if (!/[0-9]/.test(password)) {
+    return `${label} must contain at least one digit.`;
+  }
+  if (!/[^A-Za-z0-9\s]/.test(password)) {
+    return `${label} must contain at least one special character.`;
+  }
+  return null;
+}
+
 // Public-internet abuse guards: code-sending and verification endpoints
 // are rate-limited per IP (codes also have their own cooldown/attempts).
 const codeSendLimiter = createRateLimiter({
@@ -217,10 +238,10 @@ router.post("/register", codeSendLimiter, async (req, res) => {
       });
     }
 
-    if (password.length < 8) {
-      return res.status(400).json({
-        message: "Password must contain at least 8 characters."
-      });
+    const passwordError = passwordPolicyError(password);
+
+    if (passwordError) {
+      return res.status(400).json({ message: passwordError });
     }
 
     if (!EMAIL_PATTERN.test(normalizedEmail)) {
@@ -467,10 +488,10 @@ router.put("/change-password", authMiddleware, async (req, res) => {
       });
     }
 
-    if (newPassword.length < 8) {
-      return res.status(400).json({
-        message: "New password must contain at least 8 characters."
-      });
+    const newPasswordError = passwordPolicyError(newPassword, "New password");
+
+    if (newPasswordError) {
+      return res.status(400).json({ message: newPasswordError });
     }
 
     const user = await User.findById(req.userId);

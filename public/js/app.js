@@ -14,6 +14,13 @@ if (registerForm) {
   const resendCodeBtn = document.getElementById("resendCodeBtn");
   const backToRegisterBtn = document.getElementById("backToRegisterBtn");
 
+  attachPasswordChecklist(
+    document.getElementById("password"),
+    document.getElementById("confirmPassword"),
+    document.getElementById("passwordRequirements"),
+    document.getElementById("confirmPasswordWarning")
+  );
+
   let pendingRegisterEmail = "";
   let resendCountdown = null;
 
@@ -84,8 +91,17 @@ if (registerForm) {
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
+    const missingRequirement = firstMissingPasswordRequirement(password);
+
+    if (missingRequirement) {
+      showRegisterMessage(`Password must include ${missingRequirement}.`, false);
+      document.getElementById("password").focus();
+      return;
+    }
+
     if (password !== confirmPassword) {
       showRegisterMessage("Passwords do not match.", false);
+      document.getElementById("confirmPassword").focus();
       return;
     }
 
@@ -315,6 +331,81 @@ document.addEventListener("click", event => {
     } catch (error) { /* sessionStorage unavailable */ }
   }
 });
+
+
+// Password policy: 8+ chars with upper, lower, digit and special character.
+function passwordRequirementState(pw) {
+  return {
+    length: pw.length >= 8,
+    upper: /[A-Z]/.test(pw),
+    lower: /[a-z]/.test(pw),
+    digit: /[0-9]/.test(pw),
+    special: /[^A-Za-z0-9\s]/.test(pw)
+  };
+}
+
+function firstMissingPasswordRequirement(pw) {
+  const state = passwordRequirementState(pw);
+  if (!state.length) return "at least 8 characters";
+  if (!state.upper) return "at least one uppercase letter";
+  if (!state.lower) return "at least one lowercase letter";
+  if (!state.digit) return "at least one digit";
+  if (!state.special) return "at least one special character";
+  return null;
+}
+
+// Live requirements checklist: expands smoothly once typing starts, ticks
+// each requirement off as it is met, and warns when confirmation differs.
+function attachPasswordChecklist(passwordInput, confirmInput, container, warningEl) {
+  if (!passwordInput || !container) return;
+
+  const items = {};
+  container.querySelectorAll("[data-pw-req]").forEach(item => {
+    items[item.dataset.pwReq] = item;
+  });
+
+  function refresh() {
+    const started =
+      document.activeElement === passwordInput || passwordInput.value.length > 0;
+    container.classList.toggle("visible", started);
+
+    const state = passwordRequirementState(passwordInput.value);
+
+    Object.entries(items).forEach(([key, item]) => {
+      const met = Boolean(state[key]);
+      item.classList.toggle("met", met);
+      const icon = item.querySelector(".pw-req-icon");
+      if (icon) icon.textContent = met ? "\u2713" : "\u25CB";
+    });
+
+    if (confirmInput && warningEl) {
+      const confirmValue = confirmInput.value;
+      if (!confirmValue) {
+        warningEl.hidden = true;
+        warningEl.textContent = "";
+      } else if (passwordInput.value !== confirmValue) {
+        warningEl.hidden = false;
+        warningEl.classList.remove("match");
+        warningEl.textContent = "Passwords do not match.";
+      } else {
+        warningEl.hidden = false;
+        warningEl.classList.add("match");
+        warningEl.textContent = "Passwords match.";
+      }
+    }
+  }
+
+  passwordInput.addEventListener("input", refresh);
+  passwordInput.addEventListener("focus", refresh);
+  passwordInput.addEventListener("blur", refresh);
+
+  if (confirmInput) {
+    confirmInput.addEventListener("input", refresh);
+    confirmInput.addEventListener("blur", refresh);
+  }
+
+  refresh();
+}
 
 
 const welcomeUser = document.getElementById("welcomeUser");
@@ -3303,10 +3394,12 @@ function downloadMonthlyReport() {
     const newPass = newPassword.value;
     const confirm = confirmPassword.value;
 
-    if (newPass.length < 8) {
+    const missingNewRequirement = firstMissingPasswordRequirement(newPass);
+
+    if (missingNewRequirement) {
       showSettingsMessage(
         passwordMessage,
-        "New password must contain at least 8 characters.",
+        `Password must include ${missingNewRequirement}.`,
         false
       );
       return;
@@ -3699,6 +3792,13 @@ function downloadMonthlyReport() {
   const deleteAccountMessage = document.getElementById("deleteAccountMessage");
   const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
   const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+
+  attachPasswordChecklist(
+    newPassword,
+    confirmPassword,
+    document.getElementById("newPasswordRequirements"),
+    document.getElementById("settingsConfirmWarning")
+  );
 
   function showDeleteMessage(message, success = true) {
     if (!deleteAccountMessage) return;

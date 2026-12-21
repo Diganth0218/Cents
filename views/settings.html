@@ -175,6 +175,16 @@
             >
           </div>
 
+          <div class="password-requirements" id="newPasswordRequirements">
+            <ul class="password-requirements-list">
+              <li data-pw-req="length"><span class="pw-req-icon">○</span>At least 8 characters</li>
+              <li data-pw-req="upper"><span class="pw-req-icon">○</span>One uppercase letter (A&ndash;Z)</li>
+              <li data-pw-req="lower"><span class="pw-req-icon">○</span>One lowercase letter (a&ndash;z)</li>
+              <li data-pw-req="digit"><span class="pw-req-icon">○</span>One digit (0&ndash;9)</li>
+              <li data-pw-req="special"><span class="pw-req-icon">○</span>One special character (!@#$%^&amp;*)</li>
+            </ul>
+          </div>
+
           <div class="form-group">
             <label for="confirmPassword">Confirm New Password</label>
             <input
@@ -185,6 +195,7 @@
               required
               autocomplete="new-password"
             >
+            <p id="settingsConfirmWarning" class="password-match-warning" hidden></p>
           </div>
 
           <p id="passwordMessage" class="settings-message" aria-live="polite"></p>
