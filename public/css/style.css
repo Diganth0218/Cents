@@ -3325,3 +3325,13 @@ img {
     flex-wrap: wrap;
   }
 }
+
+/* Recovery email limit note (Settings) */
+
+.additional-email-limit-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding-top: 12px;
+  margin: 0;
+}

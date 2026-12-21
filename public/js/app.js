@@ -3531,6 +3531,17 @@ function downloadMonthlyReport() {
 
     const extras = user.additionalEmails || [];
 
+    const limitNote = document.getElementById("addRecoveryLimitNote");
+    const hasRecoveryEmail = extras.length >= 1;
+    if (limitNote) limitNote.hidden = !hasRecoveryEmail;
+    if (additionalEmailInput) {
+      additionalEmailInput.disabled = hasRecoveryEmail;
+      const inputGroup = additionalEmailInput.closest(".form-group");
+      if (inputGroup) inputGroup.style.display = hasRecoveryEmail ? "none" : "";
+    }
+    if (sendAddEmailCodeBtn) sendAddEmailCodeBtn.hidden = hasRecoveryEmail;
+    if (hasRecoveryEmail && addEmailCodeRow) addEmailCodeRow.hidden = true;
+
     if (extras.length === 0) {
       const empty = document.createElement("p");
       empty.className = "additional-email-empty";

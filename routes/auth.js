@@ -806,6 +806,12 @@ router.post("/add-email", authMiddleware, codeSendLimiter, async (req, res) => {
       });
     }
 
+    if (user.additionalEmails.length >= 1) {
+      return res.status(409).json({
+        message: "Only one recovery email can be linked to an account. Remove the existing one first."
+      });
+    }
+
     const owner = await findUserByAnyEmail(normalizedEmail);
 
     if (owner) {
@@ -942,6 +948,13 @@ router.post("/verify-add-email", authMiddleware, codeVerifyLimiter, async (req, 
       await record.deleteOne();
       return res.status(409).json({
         message: "This email is already linked to your account."
+      });
+    }
+
+    if (user.additionalEmails.length >= 1) {
+      await record.deleteOne();
+      return res.status(409).json({
+        message: "Only one recovery email can be linked to an account. Remove the existing one first."
       });
     }
 
