@@ -3050,3 +3050,14 @@ button.notification-action:hover {
 .modal-cancel-btn:hover {
   background: #EDF2EC;
 }
+
+/* Rotating quote attribution on the dashboard insights card */
+
+.insights-card > p.dash-quote-author {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #91A58E;
+  margin-bottom: 22px;
+}

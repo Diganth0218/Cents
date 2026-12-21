@@ -4489,6 +4489,49 @@ if (categoryInsightsContainer) {
     renderRecentTransactions(expenses, incomes);
   }
 
+
+  // Rotating finance quote on the insights card — a fresh quote on every
+  // Dashboard visit, never repeating the previous visit's quote.
+  function setDashboardQuote() {
+    const quoteTextEl = document.getElementById("dashQuoteText");
+    const quoteAuthorEl = document.getElementById("dashQuoteAuthor");
+    if (!quoteTextEl) return;
+
+    const quotes = [
+      { text: "Do not save what is left after spending, but spend what is left after saving.", author: "Warren Buffett" },
+      { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin" },
+      { text: "Beware of little expenses; a small leak will sink a great ship.", author: "Benjamin Franklin" },
+      { text: "Wealth is the ability to fully experience life.", author: "Henry David Thoreau" },
+      { text: "The habit of saving is itself an education.", author: "T. T. Munger" },
+      { text: "A big part of financial freedom is having your heart and mind free from worry.", author: "Suze Orman" },
+      { text: "Financial freedom is available to those who learn about it and work for it.", author: "Robert Kiyosaki" },
+      { text: "A penny saved is a penny earned.", author: "Benjamin Franklin" },
+      { text: "Small savings, made often, become big security.", author: "Cents" },
+      { text: "Every cent tracked is a cent in control.", author: "Cents" },
+      { text: "Spend with intention, save with pride.", author: "Cents" },
+      { text: "Slow money habits beat sudden motivation.", author: "Cents" }
+    ];
+
+    let index = Math.floor(Math.random() * quotes.length);
+
+    try {
+      const lastIndex = Number(localStorage.getItem("centsLastQuoteIndex"));
+      if (quotes.length > 1 && index === lastIndex) {
+        index = (index + 1) % quotes.length;
+      }
+      localStorage.setItem("centsLastQuoteIndex", String(index));
+    } catch (error) {
+      // localStorage unavailable — a purely random quote is fine.
+    }
+
+    quoteTextEl.textContent = "\u201C" + quotes[index].text + "\u201D";
+    if (quoteAuthorEl) {
+      quoteAuthorEl.textContent = "\u2014 " + quotes[index].author;
+    }
+  }
+
+  setDashboardQuote();
+
   loadDashboardOverview().catch(error => {
     console.error("Dashboard overview error:", error);
   });
