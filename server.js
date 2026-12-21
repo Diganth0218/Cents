@@ -26,8 +26,8 @@ if (process.env.NODE_ENV === "production") {
 }
 
 // MIDDLEWARE
-// 5mb limit so profile pictures (<=2MB images, sent as base64) are accepted.
-app.use(express.json({ limit: "5mb" }));
+// 10mb limit so profile pictures (<=5MB images, sent as base64) are accepted.
+app.use(express.json({ limit: "10mb" }));
 app.use(cookieParser());
 
 // Basic security headers for the public deployment.

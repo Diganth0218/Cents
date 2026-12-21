@@ -526,11 +526,12 @@ router.put("/change-password", authMiddleware, async (req, res) => {
 // ==========================================
 // UPDATE PROFILE PICTURE
 // ==========================================
-// Accepts a base64 image data URL (max ~2MB decoded) or "" to remove it.
+// Accepts any image format as a base64 data URL (max ~5MB decoded),
+// or "" to remove it. Only the image type is checked, never the subtype.
 
 const PROFILE_PIC_PATTERN =
-  /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
-const MAX_PROFILE_PIC_LENGTH = 2800000;
+  /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/]+={0,2}$/i;
+const MAX_PROFILE_PIC_LENGTH = 7000000;
 
 router.put("/profile-picture", authMiddleware, async (req, res) => {
   try {
@@ -548,7 +549,7 @@ router.put("/profile-picture", authMiddleware, async (req, res) => {
         profilePic.length > MAX_PROFILE_PIC_LENGTH)
     ) {
       return res.status(400).json({
-        message: "Profile picture must be a PNG, JPG, GIF or WebP image under 2 MB."
+        message: "Profile picture must be an image under 5 MB."
       });
     }
 

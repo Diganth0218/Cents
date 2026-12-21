@@ -15,7 +15,7 @@
       document.documentElement.dataset.navDir = "forward";
     }
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Settings | CENTS</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/app.js" defer></script>
@@ -93,7 +93,7 @@
               <input
                 type="file"
                 id="profilePicInput"
-                accept="image/png,image/jpeg,image/gif,image/webp"
+                accept="image/*"
                 hidden
               >
 
@@ -102,7 +102,7 @@
                 <button type="button" id="removeProfilePicBtn" class="profile-pic-btn secondary">Remove</button>
               </div>
 
-              <span class="profile-picture-hint">PNG, JPG, GIF or WebP &middot; max 2 MB</span>
+              <span class="profile-picture-hint">Any image format &middot; up to 5 MB</span>
             </div>
           </div>
 

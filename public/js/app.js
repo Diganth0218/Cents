@@ -3406,8 +3406,8 @@ function downloadMonthlyReport() {
         return;
       }
 
-      if (file.size > 2 * 1024 * 1024) {
-        showSettingsMessage(profileMessage, "Profile picture must be under 2 MB.", false);
+      if (file.size > 5 * 1024 * 1024) {
+        showSettingsMessage(profileMessage, "Profile picture must be under 5 MB.", false);
         profilePicInput.value = "";
         return;
       }

@@ -3156,3 +3156,172 @@ button:active {
     transform: none;
   }
 }
+
+/* Profile picture buttons — unified with Cents button language */
+
+.profile-pic-upload-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--forest);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.profile-pic-upload-label:hover {
+  background: #EDF2EC;
+}
+
+.profile-pic-upload-label:active {
+  transform: scale(0.97);
+}
+
+.profile-picture-actions {
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-pic-btn {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--forest);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.profile-pic-btn:hover {
+  background: #193A2E;
+}
+
+.profile-pic-btn:active {
+  transform: scale(0.97);
+}
+
+.profile-pic-btn.secondary {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #e5c4c0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #b03a2e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-pic-btn.secondary:hover {
+  background: #fdf3f2;
+}
+
+/* Mobile optimisation (Android + iOS, all browsers) */
+
+body, a, button, input, select, textarea, label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sidebar {
+  height: 100dvh;
+}
+
+.dashboard-header h1 {
+  font-size: clamp(26px, 6.5vw, 38px);
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 750px) {
+  /* 16px inputs stop iOS Safari auto-zoom on focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .sidebar {
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dashboard-main,
+  .main-content {
+    padding: 28px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .expense-row, .income-row, .subscription-row, .bill-row,
+  .savings-goal-row, .budget-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .expense-row-actions, .income-row-actions, .subscription-row-actions,
+  .bill-row-actions, .budget-row-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .expense-delete-btn, .subscription-action-btn, .bill-action-btn,
+  .budget-action-btn, .income-action-btn, .notification-action,
+  .additional-email-remove-btn, .modal-cancel-btn, .confirm-btn,
+  .danger-btn, .profile-pic-btn, .profile-pic-upload-label {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .notification-item {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+
+  .summary-grid {
+    gap: 14px;
+  }
+
+  .modal-card {
+    padding: 22px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .modal-cancel-btn,
+  .modal-actions .confirm-btn,
+  .modal-actions .danger-btn {
+    width: 100%;
+  }
+
+  .profile-picture-row {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header h1 {
+    font-size: 28px;
+  }
+
+  .verification-code-input {
+    letter-spacing: 4px;
+  }
+
+  .profile-picture-actions {
+    flex-wrap: wrap;
+  }
+}
