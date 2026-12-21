@@ -107,13 +107,13 @@ function getTransporter(config) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-// Sends with retries (exponential backoff) for transient SMTP failures.
-async function sendWithRetry(transporter, mail) {
+// Runs fn with retries (exponential backoff) for transient failures.
+async function withRetries(fn) {
   let lastError;
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      return await transporter.sendMail(mail);
+      return await fn();
     } catch (error) {
       lastError = error;
       if (attempt < 3) {
@@ -128,6 +128,54 @@ async function sendWithRetry(transporter, mail) {
   throw lastError;
 }
 
+function parseSender(fromValue) {
+  const raw = String(fromValue || "").trim();
+  const match = raw.match(/^(.*?)<([^>]+)>$/);
+  if (match) {
+    return {
+      name: match[1].trim().replace(/^"|"$/g, "") || "Cents",
+      email: match[2].trim()
+    };
+  }
+  return { name: "Cents", email: raw };
+}
+
+// Sends via Brevo's HTTPS API (port 443). This is the path that works on
+// hosts that block outbound SMTP — e.g. Render free web services block
+// ports 25/465/587, so SMTP connections there always time out.
+async function sendViaBrevoApi(mail) {
+  const endpoint =
+    process.env.BREVO_API_URL || "https://api.brevo.com/v3/smtp/email";
+
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "api-key": process.env.BREVO_API_KEY,
+      "Content-Type": "application/json",
+      Accept: "application/json"
+    },
+    body: JSON.stringify({
+      sender: parseSender(mail.from),
+      to: [{ email: mail.to }],
+      subject: mail.subject,
+      textContent: mail.text,
+      htmlContent: mail.html
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+
+  if (!response.ok) {
+    const bodyText = await response.text().catch(() => "");
+    const error = new Error(
+      `Brevo API ${response.status}: ${bodyText.slice(0, 300)}`
+    );
+    error.code = `BREVO_API_${response.status}`;
+    throw error;
+  }
+
+  return response.json().catch(() => ({}));
+}
+
 // Sends the code by email via the configured SMTP provider(s).
 // Primary provider from SMTP_*; optional fallback from SMTP2_* is tried
 // if the primary fails after retries. In production (NODE_ENV=production)
@@ -138,6 +186,31 @@ async function sendVerificationCodeEmail(email, code, purpose) {
     ? "Cents — confirm your new email"
     : "Cents — verify your email";
 
+  const mail = {
+    from: process.env.MAIL_FROM || process.env.SMTP_USER,
+    to: email,
+    subject,
+    text: `Your Cents verification code is: ${code}\n\nIt expires in 90 seconds. If you did not request this, ignore this email.`,
+    html: buildEmailHtml(code, purpose)
+  };
+
+  // 1) Brevo HTTPS API first (works on hosts that block SMTP ports).
+  if (process.env.BREVO_API_KEY) {
+    try {
+      await withRetries(() => sendViaBrevoApi(mail));
+      return { delivered: true, devMode: false };
+    } catch (error) {
+      console.error(
+        `Email send via Brevo API failed: ${error.code || error.message}`
+      );
+      // Fall through to SMTP if configured; otherwise report the failure.
+      if (!smtpConfigFromEnv("SMTP_") && !smtpConfigFromEnv("SMTP2_")) {
+        throw error;
+      }
+    }
+  }
+
+  // 2) SMTP providers (primary, then optional fallback).
   const primary = smtpConfigFromEnv("SMTP_");
 
   if (!primary) {
@@ -154,19 +227,11 @@ async function sendVerificationCodeEmail(email, code, purpose) {
 
   const configs = [primary, smtpConfigFromEnv("SMTP2_")].filter(Boolean);
 
-  const mail = {
-    from: process.env.MAIL_FROM || process.env.SMTP_USER,
-    to: email,
-    subject,
-    text: `Your Cents verification code is: ${code}\n\nIt expires in 90 seconds. If you did not request this, ignore this email.`,
-    html: buildEmailHtml(code, purpose)
-  };
-
   let lastError = null;
 
   for (const config of configs) {
     try {
-      await sendWithRetry(getTransporter(config), mail);
+      await withRetries(() => getTransporter(config).sendMail(mail));
       return { delivered: true, devMode: false };
     } catch (error) {
       lastError = error;

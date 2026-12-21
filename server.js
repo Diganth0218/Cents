@@ -164,14 +164,24 @@ async function startServer() {
       key => !process.env[key]
     );
 
-    if (process.env.NODE_ENV === "production" && missingSmtp.length > 0) {
+    const hasBrevoApi = Boolean(process.env.BREVO_API_KEY);
+
+    if (
+      process.env.NODE_ENV === "production" &&
+      !hasBrevoApi &&
+      missingSmtp.length > 0
+    ) {
       throw new Error(
-        `Missing email configuration in production: ${missingSmtp.join(", ")}. ` +
-        "Set the SMTP_* environment variables on your host."
+        `Missing email configuration in production: ${missingSmtp.join(", ")} ` +
+        "(or set BREVO_API_KEY). Set the email environment variables on your host."
       );
     }
 
-    if (process.env.NODE_ENV !== "production" && missingSmtp.length > 0) {
+    if (
+      process.env.NODE_ENV !== "production" &&
+      !process.env.BREVO_API_KEY &&
+      missingSmtp.length > 0
+    ) {
       console.warn(
         "Warning: SMTP not configured — verification codes will be printed " +
         "to this terminal (development only). Configure SMTP_* before deploying."
