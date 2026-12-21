@@ -378,17 +378,12 @@ function attachPasswordChecklist(passwordInput, confirmInput, container, warning
 
     if (confirmInput && warningEl) {
       const confirmValue = confirmInput.value;
-      if (!confirmValue) {
+      if (!confirmValue || passwordInput.value === confirmValue) {
         warningEl.hidden = true;
         warningEl.textContent = "";
-      } else if (passwordInput.value !== confirmValue) {
-        warningEl.hidden = false;
-        warningEl.classList.remove("match");
-        warningEl.textContent = "Passwords do not match.";
       } else {
         warningEl.hidden = false;
-        warningEl.classList.add("match");
-        warningEl.textContent = "Passwords match.";
+        warningEl.textContent = "Passwords do not match.";
       }
     }
   }
@@ -396,10 +391,14 @@ function attachPasswordChecklist(passwordInput, confirmInput, container, warning
   passwordInput.addEventListener("input", refresh);
   passwordInput.addEventListener("focus", refresh);
   passwordInput.addEventListener("blur", refresh);
+  passwordInput.addEventListener("change", refresh);
+  passwordInput.addEventListener("paste", () => setTimeout(refresh, 0));
 
   if (confirmInput) {
     confirmInput.addEventListener("input", refresh);
     confirmInput.addEventListener("blur", refresh);
+    confirmInput.addEventListener("change", refresh);
+    confirmInput.addEventListener("paste", () => setTimeout(refresh, 0));
   }
 
   // Dropdown toggle: the box overlays content (absolute) so opening it
