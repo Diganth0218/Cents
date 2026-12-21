@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | CENTS</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+  <main class="auth-layout">
+
+    <section class="auth-brand">
+      <a href="/" class="brand-logo">cents<span>.</span></a>
+
+      <div class="brand-content">
+        <p class="eyebrow">START YOUR FINANCIAL JOURNEY</p>
+
+        <h1>Build better<br>money <em>habits.</em></h1>
+
+        <p class="brand-description">
+          Take control of your expenses, plan your savings
+          and make smarter financial decisions every day.
+        </p>
+      </div>
+
+      <div class="brand-footer">
+        <span>Spend thoughtfully. Save confidently.</span>
+        <span>EST. 2026</span>
+      </div>
+    </section>
+
+    <section class="auth-form-section">
+
+      <div class="auth-form-wrap">
+
+        <div class="mobile-logo">cents<span>.</span></div>
+
+        <div class="form-heading">
+          <p class="eyebrow">GET STARTED</p>
+          <h2>Create your account.</h2>
+          <p>Join CENTS and take charge of your finances.</p>
+        </div>
+
+        <form id="registerForm">
+
+          <div id="registerDetailsStep">
+
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your full name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              minlength="8"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Re-enter your password"
+              minlength="8"
+              required
+            >
+          </div>
+
+          <button type="submit" class="primary-btn">
+            Send verification code <span>→</span>
+          </button>
+
+          </div>
+
+          <div id="registerCodeStep" hidden>
+            <p class="verification-notice">
+              We sent a 6-character code to
+              <strong id="verificationEmailLabel"></strong>.
+              Enter it below to create your account.
+            </p>
+
+            <div class="form-group">
+              <label for="verificationCode">Verification code</label>
+              <input
+                type="text"
+                id="verificationCode"
+                class="verification-code-input"
+                placeholder="A7kxP2"
+                maxlength="6"
+                autocomplete="one-time-code"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+
+            <p class="verification-hint">
+              The code is case-sensitive and expires in 90 seconds.
+            </p>
+
+            <button type="submit" id="verifyRegisterBtn" class="primary-btn">
+              Verify &amp; create account <span>→</span>
+            </button>
+
+            <div class="verification-actions">
+              <button type="button" id="resendCodeBtn" class="verification-link-btn" disabled>
+                Resend code
+              </button>
+              <button type="button" id="backToRegisterBtn" class="verification-link-btn">
+                &larr; Back
+              </button>
+            </div>
+          </div>
+
+          <p id="registerMessage" class="expense-message" role="status"></p>
+
+        </form>
+
+        <p class="signup-prompt">
+          Already have an account?
+          <a href="/" class="text-link">Sign in</a>
+        </p>
+
+        <p class="form-note">
+          Your financial journey, organised in one place.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Simulator | CENTS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+      <a href="/dashboard" class="brand-logo">
+        cents<span>.</span>
+      </a>
+
+      <p class="sidebar-label">MENU</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link">Overview</a>
+        <a href="/expenses" class="nav-link">Daily Spending</a>
+        <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        <a href="/bills" class="nav-link">Bills &amp; Payments</a>
+        <a href="/income" class="nav-link">Income &amp; Savings</a>
+      </nav>
+
+      <p class="sidebar-label">MANAGE</p>
+
+      <nav class="sidebar-nav">
+        <a href="/insights" class="nav-link">Spending Insights</a>
+        <a href="/budgets" class="nav-link">Budgets</a>
+        <a href="/simulator" class="nav-link active">Savings Simulator</a>
+        <a href="/reports" class="nav-link">Financial Reports</a>
+        <a href="/notifications" class="nav-link">Notifications</a>
+        <a href="/settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-profile-meta">
+            <strong id="sidebarUserName">Welcome</strong>
+            <span id="sidebarUserEmail"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">PLAN YOUR FINANCIAL FUTURE</p>
+          <h1>Savings Simulator</h1>
+          <p class="dashboard-subtitle" id="welcomeUser">Set a target, adjust your contributions and explore your savings timeline.</p>
+        </div>
+      </header>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Build your savings plan</h2>
+            <p>Enter your financial details to calculate a savings projection.</p>
+          </div>
+        </div>
+
+        <div class="simulator-layout">
+
+          <div class="content-card simulator-input-card">
+
+            <form id="simulatorForm">
+
+              <div class="form-group">
+                <label for="simTarget">Savings target</label>
+                <input
+                  type="number"
+                  id="simTarget"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="e.g. 100000"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="simCurrent">Current savings</label>
+                <input
+                  type="number"
+                  id="simCurrent"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="simMonthly">Monthly contribution</label>
+                <input
+                  type="number"
+                  id="simMonthly"
+                  min="0"
+                  step="0.01"
+                  placeholder="e.g. 5000"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="simReturn">Estimated annual return (%)</label>
+                <input
+                  type="number"
+                  id="simReturn"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="0"
+                  required
+                >
+                <small>Use 0% if you want to simulate savings without investment growth.</small>
+              </div>
+
+              <button type="submit" class="primary-btn">
+                Calculate my savings plan
+              </button>
+
+              <p id="simulatorMessage" class="form-message" role="status"></p>
+
+            </form>
+
+          </div>
+
+          <div class="content-card simulator-results" id="simulatorResults" hidden>
+
+            <p class="eyebrow">YOUR PROJECTION</p>
+
+            <div class="simulator-main-result">
+              <p>Estimated time to reach your target</p>
+              <h2 id="simTime">--</h2>
+            </div>
+
+            <div class="simulator-result-grid">
+
+              <div>
+                <p>Monthly contribution</p>
+                <h3 id="simContribution">₹0</h3>
+              </div>
+
+              <div>
+                <p>Total invested</p>
+                <h3 id="simInvested">₹0</h3>
+              </div>
+
+              <div>
+                <p>Estimated returns</p>
+                <h3 id="simReturns">₹0</h3>
+              </div>
+
+              <div>
+                <p>Projected final amount</p>
+                <h3 id="simFinalAmount">₹0</h3>
+              </div>
+
+            </div>
+
+            <div class="simulator-progress-section">
+              <div class="progress-heading">
+                <span>Current savings progress</span>
+                <span id="simProgressText">0%</span>
+              </div>
+
+              <div class="insight-progress-track">
+                <div
+                  class="insight-progress-fill"
+                  id="simProgressFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+
+              <p id="simRemaining">Remaining: ₹0</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="content-card simulator-note">
+          <h3>Understanding your projection</h3>
+          <p>
+            The simulator assumes a fixed monthly contribution and a constant
+            estimated annual return compounded monthly. Contributions are
+            added at the end of each month.
+          </p>
+          <p>
+            Actual investment returns can fluctuate. This calculator provides
+            an estimate, not a guaranteed financial outcome.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

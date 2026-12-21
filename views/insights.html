@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Insights | CENTS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+      <a href="/dashboard" class="brand-logo">
+        cents<span>.</span>
+      </a>
+
+      <p class="sidebar-label">MENU</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link">Overview</a>
+        <a href="/expenses" class="nav-link">Daily Spending</a>
+        <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        <a href="/bills" class="nav-link">Bills &amp; Payments</a>
+        <a href="/income" class="nav-link">Income &amp; Savings</a>
+      </nav>
+
+      <p class="sidebar-label">MANAGE</p>
+
+      <nav class="sidebar-nav">
+        <a href="/insights" class="nav-link active">Spending Insights</a>
+        <a href="/budgets" class="nav-link">Budgets</a>
+        <a href="/simulator" class="nav-link">Savings Simulator</a>
+        <a href="/reports" class="nav-link">Financial Reports</a>
+        <a href="/notifications" class="nav-link">Notifications</a>
+        <a href="/settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-profile-meta">
+            <strong id="sidebarUserName">Welcome</strong>
+            <span id="sidebarUserEmail"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">FINANCIAL INTELLIGENCE</p>
+          <h1>Smart Spending Insights</h1>
+          <p class="dashboard-subtitle" id="welcomeUser">Understand your spending habits and make better financial decisions.</p>
+        </div>
+      </header>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Your monthly overview</h2>
+            <p>A snapshot of your current month's finances.</p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+
+          <article class="summary-card">
+            <p>Monthly Income</p>
+            <h2 id="insightIncome">₹0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Monthly Expenses</p>
+            <h2 id="insightExpenses">₹0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Net Savings</p>
+            <h2 id="insightSavings">₹0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Savings Rate</p>
+            <h2 id="insightSavingsRate">0%</h2>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Spending by category</h2>
+            <p>See where your money is going this month.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div id="categoryInsights">
+            <p>Loading category analysis...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Financial observations</h2>
+            <p>Patterns and changes identified from your financial records.</p>
+          </div>
+        </div>
+
+        <div id="smartInsights" class="insights-list">
+          <p>Analysing your financial activity...</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Smart recommendations</h2>
+            <p>Practical suggestions based on your spending behaviour.</p>
+          </div>
+        </div>
+
+        <div id="spendingRecommendations" class="insights-list">
+          <p>Preparing recommendations...</p>
+        </div>
+      </section>
+
+      <p id="insightMessage" class="form-message" role="status"></p>
+
+    </main>
+  </div>
+
+</body>
+</html>

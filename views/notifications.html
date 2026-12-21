@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | CENTS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+      <a href="/dashboard" class="brand-logo">
+        cents<span>.</span>
+      </a>
+
+      <p class="sidebar-label">MENU</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link">Overview</a>
+        <a href="/expenses" class="nav-link">Daily Spending</a>
+        <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        <a href="/bills" class="nav-link">Bills &amp; Payments</a>
+        <a href="/income" class="nav-link">Income &amp; Savings</a>
+      </nav>
+
+      <p class="sidebar-label">MANAGE</p>
+
+      <nav class="sidebar-nav">
+        <a href="/insights" class="nav-link">Spending Insights</a>
+        <a href="/budgets" class="nav-link">Budgets</a>
+        <a href="/simulator" class="nav-link">Savings Simulator</a>
+        <a href="/reports" class="nav-link">Financial Reports</a>
+        <a href="/notifications" class="nav-link active">Notifications</a>
+        <a href="/settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-profile-meta">
+            <strong id="sidebarUserName">Welcome</strong>
+            <span id="sidebarUserEmail"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">STAY FINANCIALLY INFORMED</p>
+          <h1>Notifications</h1>
+          <p class="dashboard-subtitle" id="welcomeUser">Keep track of upcoming payments, renewals and savings milestones.</p>
+        </div>
+      </header>
+
+      <section class="section-block">
+
+        <div class="summary-grid">
+
+          <article class="summary-card">
+            <p>Total Notifications</p>
+            <h2 id="totalNotifications">0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Upcoming</p>
+            <h2 id="upcomingNotifications">0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Overdue</p>
+            <h2 id="overdueNotifications">0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Savings Alerts</p>
+            <h2 id="savingsNotifications">0</h2>
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="section-block">
+
+        <div class="section-heading">
+          <div>
+            <h2>Your alerts</h2>
+            <p>Automatically generated from your financial records.</p>
+          </div>
+
+          <select id="notificationFilter" class="notification-filter">
+            <option value="All">All Notifications</option>
+            <option value="Unread">Unread Only</option>
+            <option value="Bill">Bills</option>
+            <option value="Subscription">Subscriptions</option>
+            <option value="Savings">Savings</option>
+          </select>
+        </div>
+
+        <div id="notificationList" class="notification-list">
+          <p>Loading notifications...</p>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income & Savings | CENTS</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <a href="/dashboard" class="brand-logo">cents<span>.</span></a>
+
+    <p class="sidebar-label">MENU</p>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-link">Overview</a>
+      <a href="/expenses" class="nav-link">Daily Spending</a>
+      <a href="/subscriptions" class="nav-link">Subscriptions</a>
+      <a href="/bills" class="nav-link">Bills & Payments</a>
+      <a href="/income" class="nav-link active">Income & Savings</a>
+    </nav>
+
+    <p class="sidebar-label">MANAGE</p>
+
+    <nav class="sidebar-nav">
+      <a href="/insights" class="nav-link">Spending Insights</a>
+      <a href="/budgets" class="nav-link">Budgets</a>
+      <a href="/simulator" class="nav-link">Savings Simulator</a>
+      <a href="/reports" class="nav-link">Financial Reports</a>
+      <a href="/notifications" class="nav-link">Notifications</a>
+      <a href="/settings" class="nav-link">Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+        <div class="sidebar-profile-meta">
+          <strong id="sidebarUserName">Welcome</strong>
+          <span id="sidebarUserEmail"></span>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">BUILD YOUR FINANCIAL FUTURE</p>
+        <h1>Income & Savings</h1>
+        <p class="dashboard-subtitle" id="welcomeUser">
+          Manage your earnings and track your savings goals.
+        </p>
+      </div>
+    </header>
+
+
+    <!-- INCOME SUMMARY -->
+    <section class="summary-section">
+
+      <div class="summary-heading">
+        <h2>Your income overview</h2>
+        <p>Understand how much money you earn.</p>
+      </div>
+
+      <div class="summary-grid">
+
+        <article class="summary-card balance-card">
+          <p>Total income</p>
+          <h2 id="totalIncome">₹0.00</h2>
+          <span>All recorded income</span>
+        </article>
+
+        <article class="summary-card">
+          <p>This month's income</p>
+          <h2 id="monthlyIncome">₹0.00</h2>
+          <span>Current month</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Income records</p>
+          <h2 id="incomeCount">0</h2>
+          <span>Total entries</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Average income</p>
+          <h2 id="averageIncome">₹0.00</h2>
+          <span>Per recorded entry</span>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ADD INCOME -->
+    <section class="content-card income-form-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Add new income</h2>
+          <p>Record money received from any source.</p>
+        </div>
+      </div>
+
+      <form id="incomeForm">
+
+        <div class="expense-form-grid">
+
+          <div class="form-group">
+            <label for="incomeTitle">Income title</label>
+            <input
+              type="text"
+              id="incomeTitle"
+              placeholder="e.g. Monthly salary"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="incomeSource">Income source</label>
+            <select id="incomeSource" required>
+              <option value="">Select source</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Business">Business</option>
+              <option value="Allowance">Allowance</option>
+              <option value="Investment">Investment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="incomeAmount">Amount (₹)</label>
+            <input
+              type="number"
+              id="incomeAmount"
+              placeholder="e.g. 35000"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="incomeDate">Date received</label>
+            <input
+              type="date"
+              id="incomeDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="incomeDescription">Description</label>
+            <input
+              type="text"
+              id="incomeDescription"
+              placeholder="Optional details"
+            >
+          </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn expense-submit">
+          Add income <span>→</span>
+        </button>
+
+        <p id="incomeMessage" class="expense-message"></p>
+
+      </form>
+    </section>
+
+
+    <!-- INCOME HISTORY -->
+    <section class="content-card income-history-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Income history</h2>
+          <p>Your recorded earnings.</p>
+        </div>
+      </div>
+
+      <div id="incomeList">
+        <p>Loading income records...</p>
+      </div>
+
+    </section>
+
+
+    <!-- SAVINGS SUMMARY -->
+    <section class="summary-section savings-summary-section">
+
+      <div class="summary-heading">
+        <h2>Your savings overview</h2>
+        <p>Track your progress towards financial goals.</p>
+      </div>
+
+      <div class="summary-grid">
+
+        <article class="summary-card balance-card">
+          <p>Total saved</p>
+          <h2 id="totalSaved">₹0.00</h2>
+          <span>Across all goals</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Total target</p>
+          <h2 id="totalSavingsTarget">₹0.00</h2>
+          <span>Combined goal amount</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Active goals</p>
+          <h2 id="activeSavingsGoals">0</h2>
+          <span>Goals in progress</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Completed goals</p>
+          <h2 id="completedSavingsGoals">0</h2>
+          <span>Goals achieved</span>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- CREATE SAVINGS GOAL -->
+    <section class="content-card savings-form-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Create a savings goal</h2>
+          <p>Set a target and start saving towards it.</p>
+        </div>
+      </div>
+
+      <form id="savingsForm">
+
+        <div class="expense-form-grid">
+
+          <div class="form-group">
+            <label for="savingsTitle">Goal name</label>
+            <input
+              type="text"
+              id="savingsTitle"
+              placeholder="e.g. New laptop"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="savingsCategory">Category</label>
+            <select id="savingsCategory" required>
+              <option value="Other">Other</option>
+              <option value="Emergency Fund">Emergency Fund</option>
+              <option value="Education">Education</option>
+              <option value="Travel">Travel</option>
+              <option value="Gadget">Gadget</option>
+              <option value="Vehicle">Vehicle</option>
+              <option value="Home">Home</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="savingsTarget">Target amount (₹)</label>
+            <input
+              type="number"
+              id="savingsTarget"
+              placeholder="e.g. 80000"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="savingsCurrent">Already saved (₹)</label>
+            <input
+              type="number"
+              id="savingsCurrent"
+              placeholder="e.g. 10000"
+              min="0"
+              step="0.01"
+              value="0"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="savingsTargetDate">Target date</label>
+            <input
+              type="date"
+              id="savingsTargetDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="savingsNotes">Notes</label>
+            <input
+              type="text"
+              id="savingsNotes"
+              placeholder="Optional details"
+            >
+          </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn expense-submit">
+          Create savings goal <span>→</span>
+        </button>
+
+        <p id="savingsMessage" class="expense-message"></p>
+
+      </form>
+    </section>
+
+
+    <!-- SAVINGS GOALS -->
+    <section class="content-card savings-goals-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Your savings goals</h2>
+          <p>Monitor your progress and contributions.</p>
+        </div>
+
+        <select id="savingsFilter">
+          <option value="All">All goals</option>
+          <option value="Active">Active</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <div id="savingsList">
+        <p>Loading savings goals...</p>
+      </div>
+
+    </section>
+
+
+    <footer class="dashboard-footer">
+      CENTS © 2026 · Make every cent count.
+    </footer>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

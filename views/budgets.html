@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgets | CENTS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+      <a href="/dashboard" class="brand-logo">
+        cents<span>.</span>
+      </a>
+
+      <p class="sidebar-label">MENU</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link">Overview</a>
+        <a href="/expenses" class="nav-link">Daily Spending</a>
+        <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        <a href="/bills" class="nav-link">Bills &amp; Payments</a>
+        <a href="/income" class="nav-link">Income &amp; Savings</a>
+      </nav>
+
+      <p class="sidebar-label">MANAGE</p>
+
+      <nav class="sidebar-nav">
+        <a href="/insights" class="nav-link">Spending Insights</a>
+        <a href="/budgets" class="nav-link active">Budgets</a>
+        <a href="/simulator" class="nav-link">Savings Simulator</a>
+        <a href="/reports" class="nav-link">Financial Reports</a>
+        <a href="/notifications" class="nav-link">Notifications</a>
+        <a href="/settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-profile-meta">
+            <strong id="sidebarUserName">Welcome</strong>
+            <span id="sidebarUserEmail"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">SPENDING LIMITS</p>
+          <h1>Category Budgets</h1>
+          <p class="dashboard-subtitle" id="welcomeUser">Set a monthly limit per category and see how your spending compares.</p>
+        </div>
+      </header>
+
+      <section class="section-block">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <p>Budgets This Month</p>
+            <h2 id="budgetCount">0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Total Limit</p>
+            <h2 id="budgetTotalLimit">₹0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Total Spent</p>
+            <h2 id="budgetTotalSpent">₹0</h2>
+          </article>
+
+          <article class="summary-card">
+            <p>Limits Exceeded</p>
+            <h2 id="budgetExceededCount">0</h2>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Set a budget</h2>
+            <p>One limit per category, per month.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <form id="budgetForm">
+            <div class="expense-form-grid">
+              <div class="form-group">
+                <label for="budgetCategory">Category</label>
+                <select id="budgetCategory" required>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Health">Health</option>
+                  <option value="Education">Education</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="budgetMonth">Month</label>
+                <input type="month" id="budgetMonth" required>
+              </div>
+
+              <div class="form-group">
+                <label for="budgetAmount">Monthly Limit (₹)</label>
+                <input type="number" id="budgetAmount" min="0.01" step="0.01" placeholder="e.g. 5000" required>
+              </div>
+
+              <div class="form-group">
+                <label for="budgetNotes">Notes (optional)</label>
+                <input type="text" id="budgetNotes" placeholder="e.g. Eating out">
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn expense-submit">
+              Add Budget <span>→</span>
+            </button>
+            <p id="budgetMessage" class="expense-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>Your budgets</h2>
+            <p>Spending so far versus each limit.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="budgetFilterMonth">View month</label>
+            <input type="month" id="budgetFilterMonth">
+          </div>
+        </div>
+
+        <div id="budgetList" class="budget-list">
+          <p>Loading budgets...</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

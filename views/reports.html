@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Reports | CENTS</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="sidebar">
+    <a href="/dashboard" class="brand-logo">cents<span>.</span></a>
+
+    <p class="sidebar-label">MENU</p>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-link">Overview</a>
+      <a href="/expenses" class="nav-link">Daily Spending</a>
+      <a href="/subscriptions" class="nav-link">Subscriptions</a>
+      <a href="/bills" class="nav-link">Bills & Payments</a>
+      <a href="/income" class="nav-link">Income & Savings</a>
+    </nav>
+
+    <p class="sidebar-label">MANAGE</p>
+
+    <nav class="sidebar-nav">
+      <a href="/insights" class="nav-link">Spending Insights</a>
+      <a href="/budgets" class="nav-link">Budgets</a>
+      <a href="/simulator" class="nav-link">Savings Simulator</a>
+      <a href="/reports" class="nav-link active">Financial Reports</a>
+      <a href="/notifications" class="nav-link">Notifications</a>
+      <a href="/settings" class="nav-link">Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+        <div class="sidebar-profile-meta">
+          <strong id="sidebarUserName">Welcome</strong>
+          <span id="sidebarUserEmail"></span>
+        </div>
+      </div>
+<button id="logoutBtn" class="logout-btn" type="button">
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-eyebrow">FINANCIAL PERFORMANCE</p>
+        <h1>Monthly Reports</h1>
+        <p id="welcomeUser">Understand your financial progress.</p>
+      </div>
+    </header>
+
+    <!-- REPORT FILTER -->
+
+    <section class="content-card report-filter-card">
+      <div class="report-filter-heading">
+        <div>
+          <p class="section-eyebrow">REPORT PERIOD</p>
+          <h2>Select a Month</h2>
+        </div>
+
+        <input type="month" id="reportMonth">
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary-section">
+      <div class="summary-heading">
+        <div>
+          <p class="section-eyebrow">MONTHLY FINANCIAL SUMMARY</p>
+          <h2>Performance Overview</h2>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="summary-card balance-card">
+          <p>Total Income</p>
+          <h3 id="reportIncome">₹0</h3>
+          <span>Selected month</span>
+        </div>
+
+        <div class="summary-card">
+          <p>Total Expenses</p>
+          <h3 id="reportExpenses">₹0</h3>
+          <span>Selected month</span>
+        </div>
+
+        <div class="summary-card">
+          <p>Net Savings</p>
+          <h3 id="reportSavings">₹0</h3>
+          <span>Income minus expenses</span>
+        </div>
+
+        <div class="summary-card">
+          <p>Savings Rate</p>
+          <h3 id="reportSavingsRate">0%</h3>
+          <span>Percentage of income</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+
+    <section class="report-chart-grid">
+
+      <div class="content-card report-chart-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-eyebrow">EXPENSE ANALYSIS</p>
+            <h2>Category Breakdown</h2>
+          </div>
+        </div>
+
+        <div class="report-chart-container">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="content-card report-chart-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-eyebrow">CASH FLOW</p>
+            <h2>Income vs Expenses</h2>
+          </div>
+        </div>
+
+        <div class="report-chart-container">
+          <canvas id="cashFlowChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TRANSACTION SUMMARY -->
+
+    <section class="content-card report-transactions-card">
+
+      <div class="card-heading">
+        <div>
+          <p class="section-eyebrow">MONTHLY ACTIVITY</p>
+          <h2>Transaction Summary</h2>
+        </div>
+      </div>
+
+      <div class="report-table-wrapper">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+
+          <tbody id="reportTransactionList">
+            <tr>
+              <td colspan="5">Loading transactions...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="reportMessage" class="expense-message"></p>
+
+      <button type="button" id="downloadReportBtn" class="primary-btn">
+        Download Monthly Report
+      </button>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>cents. &copy; 2026 · Spend thoughtfully. Save confidently.</p>
+    </footer>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

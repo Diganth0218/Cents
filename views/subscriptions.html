@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions | CENTS</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <a href="/dashboard" class="brand-logo">cents<span>.</span></a>
+
+    <p class="sidebar-label">MENU</p>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-link">Overview</a>
+      <a href="/expenses" class="nav-link">Daily Spending</a>
+      <a href="/subscriptions" class="nav-link active">Subscriptions</a>
+      <a href="/bills" class="nav-link">Bills & Payments</a>
+      <a href="/income" class="nav-link">Income & Savings</a>
+    </nav>
+
+    <p class="sidebar-label">MANAGE</p>
+
+    <nav class="sidebar-nav">
+      <a href="/insights" class="nav-link">Spending Insights</a>
+      <a href="/budgets" class="nav-link">Budgets</a>
+      <a href="/simulator" class="nav-link">Savings Simulator</a>
+      <a href="/reports" class="nav-link">Financial Reports</a>
+      <a href="/notifications" class="nav-link">Notifications</a>
+      <a href="/settings" class="nav-link">Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+        <div class="sidebar-profile-meta">
+          <strong id="sidebarUserName">Welcome</strong>
+          <span id="sidebarUserEmail"></span>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">MANAGE YOUR RECURRING PAYMENTS</p>
+        <h1>Subscriptions</h1>
+        <p class="dashboard-subtitle" id="welcomeUser">
+          Manage your subscriptions and renewal dates.
+        </p>
+      </div>
+    </header>
+
+
+    <!-- SUBSCRIPTION SUMMARY -->
+    <section class="summary-section">
+
+      <div class="summary-heading">
+        <h2>Your subscription summary</h2>
+        <p>Keep track of your recurring expenses.</p>
+      </div>
+
+      <div class="summary-grid">
+
+        <article class="summary-card balance-card">
+          <p>Monthly subscription cost</p>
+          <h2 id="monthlySubscriptionCost">₹0.00</h2>
+          <span>Monthly equivalent</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Active subscriptions</p>
+          <h2 id="activeSubscriptionCount">0</h2>
+          <span>Currently active</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Upcoming renewals</p>
+          <h2 id="upcomingRenewalCount">0</h2>
+          <span>Next 7 days</span>
+        </article>
+
+        <article class="summary-card">
+          <p>Total subscriptions</p>
+          <h2 id="totalSubscriptionCount">0</h2>
+          <span>All recorded entries</span>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ADD SUBSCRIPTION -->
+    <section class="content-card subscription-form-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Add a new subscription</h2>
+          <p>Record and manage your recurring payments.</p>
+        </div>
+      </div>
+
+      <form id="subscriptionForm">
+
+        <div class="expense-form-grid">
+
+          <div class="form-group">
+            <label for="subscriptionName">Subscription name</label>
+            <input
+              type="text"
+              id="subscriptionName"
+              placeholder="e.g. Netflix"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subscriptionProvider">Provider</label>
+            <input
+              type="text"
+              id="subscriptionProvider"
+              placeholder="e.g. Netflix India"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subscriptionCategory">Category</label>
+            <select id="subscriptionCategory" required>
+              <option value="">Select category</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Music">Music</option>
+              <option value="Software">Software</option>
+              <option value="Education">Education</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subscriptionAmount">Amount (₹)</label>
+            <input
+              type="number"
+              id="subscriptionAmount"
+              placeholder="e.g. 649"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="billingCycle">Billing cycle</label>
+            <select id="billingCycle" required>
+              <option value="">Select billing cycle</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Yearly">Yearly</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subscriptionStartDate">Start date</label>
+            <input
+              type="date"
+              id="subscriptionStartDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="nextRenewalDate">Next renewal date</label>
+            <input
+              type="date"
+              id="nextRenewalDate"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reminderDays">Renewal reminder</label>
+            <select id="reminderDays">
+              <option value="0">No reminder</option>
+              <option value="1">1 day before</option>
+              <option value="3" selected>3 days before</option>
+              <option value="5">5 days before</option>
+              <option value="7">7 days before</option>
+              <option value="14">14 days before</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subscriptionNotes">Notes</label>
+            <input
+              type="text"
+              id="subscriptionNotes"
+              placeholder="Optional details"
+            >
+          </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn expense-submit">
+          Add subscription <span>→</span>
+        </button>
+
+        <p id="subscriptionMessage" class="expense-message"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- SUBSCRIPTION HISTORY -->
+    <section class="content-card subscription-history-card">
+
+      <div class="card-heading subscription-history-heading">
+        <div>
+          <h2>Your subscriptions</h2>
+          <p>View and manage all your recurring payments.</p>
+        </div>
+
+        <select id="subscriptionFilter">
+          <option value="All">All subscriptions</option>
+          <option value="Active">Active</option>
+          <option value="Paused">Paused</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div id="subscriptionList">
+        <p>Loading subscriptions...</p>
+      </div>
+
+    </section>
+
+
+    <footer class="dashboard-footer">
+      CENTS © 2026 · Make every cent count.
+    </footer>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

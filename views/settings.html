@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | CENTS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+      <a href="/dashboard" class="brand-logo">
+        cents<span>.</span>
+      </a>
+
+      <p class="sidebar-label">MENU</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-link">Overview</a>
+        <a href="/expenses" class="nav-link">Daily Spending</a>
+        <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        <a href="/bills" class="nav-link">Bills &amp; Payments</a>
+        <a href="/income" class="nav-link">Income &amp; Savings</a>
+      </nav>
+
+      <p class="sidebar-label">MANAGE</p>
+
+      <nav class="sidebar-nav">
+        <a href="/insights" class="nav-link">Spending Insights</a>
+        <a href="/budgets" class="nav-link">Budgets</a>
+        <a href="/simulator" class="nav-link">Savings Simulator</a>
+        <a href="/reports" class="nav-link">Financial Reports</a>
+        <a href="/notifications" class="nav-link">Notifications</a>
+        <a href="/settings" class="nav-link active">Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+          <div class="sidebar-profile-meta">
+            <strong id="sidebarUserName">Welcome</strong>
+            <span id="sidebarUserEmail"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
+          <h1>Settings</h1>
+          <p class="dashboard-subtitle" id="welcomeUser">Manage your account and application preferences.</p>
+        </div>
+      </header>
+
+      <!-- PROFILE SETTINGS -->
+      <section class="settings-section">
+
+        <div class="settings-heading">
+          <h2>Profile Information</h2>
+          <p>Update your personal account details.</p>
+        </div>
+
+        <form id="profileForm" class="settings-card">
+
+          <div class="profile-picture-row">
+            <div class="profile-picture-preview" id="profilePicPreview">?</div>
+
+            <div class="profile-picture-controls">
+              <label for="profilePicInput" class="profile-pic-upload-label">Choose Photo</label>
+              <input
+                type="file"
+                id="profilePicInput"
+                accept="image/png,image/jpeg,image/gif,image/webp"
+                hidden
+              >
+
+              <div class="profile-picture-actions">
+                <button type="button" id="saveProfilePicBtn" class="profile-pic-btn">Save Picture</button>
+                <button type="button" id="removeProfilePicBtn" class="profile-pic-btn secondary">Remove</button>
+              </div>
+
+              <span class="profile-picture-hint">PNG, JPG, GIF or WebP &middot; max 2 MB</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profileName">Full Name</label>
+            <input
+              type="text"
+              id="profileName"
+              placeholder="Enter your name"
+              required
+              maxlength="60"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="profileEmail">Email Address</label>
+            <input
+              type="email"
+              id="profileEmail"
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+          <p id="profileMessage" class="settings-message" aria-live="polite"></p>
+
+          <button type="submit" class="primary-btn">
+            Save Profile
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- PASSWORD SETTINGS -->
+      <section class="settings-section">
+
+        <div class="settings-heading">
+          <h2>Change Password</h2>
+          <p>Keep your account secure with a strong password.</p>
+        </div>
+
+        <form id="passwordForm" class="settings-card">
+
+          <div class="form-group">
+            <label for="currentPassword">Current Password</label>
+            <input
+              type="password"
+              id="currentPassword"
+              placeholder="Enter current password"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="Minimum 8 characters"
+              minlength="8"
+              required
+              autocomplete="new-password"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Re-enter new password"
+              minlength="8"
+              required
+              autocomplete="new-password"
+            >
+          </div>
+
+          <p id="passwordMessage" class="settings-message" aria-live="polite"></p>
+
+          <button type="submit" class="primary-btn">
+            Update Password
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- APPLICATION PREFERENCES -->
+      <section class="settings-section">
+
+        <div class="settings-heading">
+          <h2>Application Preferences</h2>
+          <p>Customize how CENTS displays information.</p>
+        </div>
+
+        <div class="settings-card">
+
+          <div class="preference-row">
+            <div>
+              <h3>Currency</h3>
+              <p>Choose your preferred display currency.</p>
+            </div>
+
+            <select id="currencyPreference">
+              <option value="INR">Indian Rupee (₹)</option>
+              <option value="USD">US Dollar ($)</option>
+              <option value="EUR">Euro (€)</option>
+              <option value="GBP">British Pound (£)</option>
+            </select>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="preference-row">
+            <div>
+              <h3>Welcome Greeting</h3>
+              <p>Show your name in the dashboard greeting.</p>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="greetingPreference">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <p id="preferenceMessage" class="settings-message" aria-live="polite"></p>
+
+          <button type="button" id="savePreferencesBtn" class="primary-btn">
+            Save Preferences
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- EMAIL ADDRESSES -->
+      <section class="settings-section">
+
+        <div class="settings-heading">
+          <h2>Email Addresses</h2>
+          <p>Your primary email, plus any verified emails linked to this account.</p>
+        </div>
+
+        <div class="settings-card">
+
+          <div class="additional-email-row">
+            <div class="additional-email-main">
+              <strong id="primaryEmailLabel">you@example.com</strong>
+              <span class="verified-badge">Primary</span>
+            </div>
+          </div>
+
+          <div id="additionalEmailList"></div>
+
+          <div class="settings-divider"></div>
+
+          <div class="form-group">
+            <label for="additionalEmailInput">Add another email</label>
+            <input
+              type="email"
+              id="additionalEmailInput"
+              placeholder="you@another-mail.com"
+              autocomplete="email"
+            >
+          </div>
+
+          <div id="addEmailCodeRow" hidden>
+            <div class="form-group">
+              <label for="addEmailCodeInput">Verification code</label>
+              <input
+                type="text"
+                id="addEmailCodeInput"
+                class="verification-code-input"
+                placeholder="A7kxP2"
+                maxlength="6"
+                autocomplete="one-time-code"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+
+            <p class="verification-hint">
+              We sent a code to that email. It is case-sensitive and expires in 90 seconds.
+            </p>
+          </div>
+
+          <p id="addEmailMessage" class="settings-message" aria-live="polite"></p>
+
+          <div class="email-actions">
+            <button type="button" id="sendAddEmailCodeBtn" class="primary-btn">
+              Send Verification Code
+            </button>
+
+            <button type="button" id="verifyAddEmailBtn" class="primary-btn" hidden>
+              Verify &amp; Add Email
+            </button>
+
+            <button type="button" id="resendAddEmailCodeBtn" class="verification-link-btn" hidden>
+              Resend code
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- DELETE ACCOUNT -->
+      <section class="settings-section">
+
+        <div class="settings-heading">
+          <h2>Delete Account</h2>
+          <p>Permanently remove your account and everything linked to it.</p>
+        </div>
+
+        <div class="settings-card danger-zone-card">
+          <p>
+            Deleting your account permanently removes your profile and all of
+            your CENTS data. This action cannot be undone.
+          </p>
+
+          <button type="button" id="deleteAccountBtn" class="danger-btn">
+            Delete My Account
+          </button>
+        </div>
+
+      </section>
+
+      <footer class="settings-footer">
+        <p>cents. | Spend thoughtfully. Save confidently.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- DELETE ACCOUNT CONFIRMATION -->
+  <div id="deleteAccountModal" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+
+      <h3 id="deleteAccountTitle">Delete your account?</h3>
+
+      <p class="modal-warning">
+        All of your data on CENTS will be <strong>permanently lost</strong> and
+        <strong>cannot be recovered</strong>, including:
+      </p>
+
+      <ul class="modal-data-list">
+        <li>Your profile and linked email addresses</li>
+        <li>Expenses, income and budgets</li>
+        <li>Bills, subscriptions and notifications</li>
+        <li>Savings goals and their progress</li>
+      </ul>
+
+      <div class="form-group">
+        <label for="deletePasswordInput">Confirm with your password</label>
+        <input
+          type="password"
+          id="deletePasswordInput"
+          placeholder="Enter your current password"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <p id="deleteAccountMessage" class="settings-message" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="modal-cancel-btn">
+          Keep My Account
+        </button>
+        <button type="button" id="confirmDeleteBtn" class="danger-btn">
+          Delete Permanently
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
