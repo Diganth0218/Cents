@@ -18,7 +18,8 @@ if (registerForm) {
     document.getElementById("password"),
     document.getElementById("confirmPassword"),
     document.getElementById("passwordRequirements"),
-    document.getElementById("confirmPasswordWarning")
+    document.getElementById("confirmPasswordWarning"),
+    document.getElementById("passwordRequirementsToggle")
   );
 
   let pendingRegisterEmail = "";
@@ -356,7 +357,7 @@ function firstMissingPasswordRequirement(pw) {
 
 // Live requirements checklist: expands smoothly once typing starts, ticks
 // each requirement off as it is met, and warns when confirmation differs.
-function attachPasswordChecklist(passwordInput, confirmInput, container, warningEl) {
+function attachPasswordChecklist(passwordInput, confirmInput, container, warningEl, toggleBtn) {
   if (!passwordInput || !container) return;
 
   const items = {};
@@ -365,9 +366,6 @@ function attachPasswordChecklist(passwordInput, confirmInput, container, warning
   });
 
   function refresh() {
-    const started =
-      document.activeElement === passwordInput || passwordInput.value.length > 0;
-    container.classList.toggle("visible", started);
 
     const state = passwordRequirementState(passwordInput.value);
 
@@ -402,6 +400,39 @@ function attachPasswordChecklist(passwordInput, confirmInput, container, warning
   if (confirmInput) {
     confirmInput.addEventListener("input", refresh);
     confirmInput.addEventListener("blur", refresh);
+  }
+
+  // Dropdown toggle: the box overlays content (absolute) so opening it
+  // never elongates the page. Closes on outside click or Escape.
+  if (toggleBtn) {
+    const wrap =
+      toggleBtn.closest(".password-requirements-wrap") || container.parentElement;
+
+    const setOpen = open => {
+      container.classList.toggle("open", open);
+      toggleBtn.classList.toggle("open", open);
+      toggleBtn.setAttribute("aria-expanded", String(open));
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      setOpen(!container.classList.contains("open"));
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        container.classList.contains("open") &&
+        wrap &&
+        !wrap.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && container.classList.contains("open")) {
+        setOpen(false);
+      }
+    });
   }
 
   refresh();
@@ -3797,7 +3828,8 @@ function downloadMonthlyReport() {
     newPassword,
     confirmPassword,
     document.getElementById("newPasswordRequirements"),
-    document.getElementById("settingsConfirmWarning")
+    document.getElementById("settingsConfirmWarning"),
+    document.getElementById("newPasswordRequirementsToggle")
   );
 
   function showDeleteMessage(message, success = true) {

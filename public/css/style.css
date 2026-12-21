@@ -3402,3 +3402,63 @@ img {
 .password-match-warning.match {
   color: var(--forest);
 }
+
+/* Password requirements dropdown box (absolute — never elongates layout) */
+
+.password-requirements-wrap {
+  position: relative;
+  margin: 2px 0 12px;
+}
+
+.password-requirements-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--forest);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-req-chevron {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.password-requirements-toggle.open .pw-req-chevron {
+  transform: rotate(180deg);
+}
+
+.password-requirements-wrap .password-requirements {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, calc(100vw - 48px));
+  max-height: none;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(20, 35, 28, 0.16);
+  padding: 14px 16px;
+  margin: 0;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.password-requirements-wrap .password-requirements.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}

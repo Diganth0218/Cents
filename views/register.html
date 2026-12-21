@@ -102,7 +102,9 @@
             >
           </div>
 
-          <div class="password-requirements" id="passwordRequirements">
+                    <div class="password-requirements-wrap">
+            <button type="button" class="password-requirements-toggle" id="passwordRequirementsToggle" aria-haspopup="true" aria-expanded="false">View requirements <span class="pw-req-chevron">&#9662;</span></button>
+            <div class="password-requirements" id="passwordRequirements">
             <ul class="password-requirements-list">
               <li data-pw-req="length"><span class="pw-req-icon">○</span>At least 8 characters</li>
               <li data-pw-req="upper"><span class="pw-req-icon">○</span>One uppercase letter (A&ndash;Z)</li>
@@ -111,6 +113,7 @@
               <li data-pw-req="special"><span class="pw-req-icon">○</span>One special character (!@#$%^&amp;*)</li>
             </ul>
           </div>
+        </div>
 
           <div class="form-group">
             <label for="confirmPassword">Confirm password</label>
