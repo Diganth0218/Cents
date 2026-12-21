@@ -3,6 +3,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    try {
+      var navEntry = performance.getEntriesByType("navigation")[0];
+      var navDir = navEntry && navEntry.type === "back_forward"
+        ? "back"
+        : (navEntry ? "forward" : (sessionStorage.getItem("centsNavDir") || "forward"));
+      document.documentElement.dataset.navDir = navDir;
+      sessionStorage.setItem("centsNavDir", navDir);
+    } catch (e) {
+      document.documentElement.dataset.navDir = "forward";
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Insights | CENTS</title>
   <link rel="stylesheet" href="/css/style.css">

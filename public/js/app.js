@@ -165,6 +165,14 @@ if (registerForm) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
+  const loginMessage = document.getElementById("loginMessage");
+
+  function showLoginMessage(message) {
+    if (!loginMessage) return;
+    loginMessage.textContent = message;
+    loginMessage.style.color = "#c0392b";
+  }
+
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -181,14 +189,13 @@ if (loginForm) {
       const data = await response.json();
 
       if (!response.ok) {
-        alert(data.message || "Login failed");
+        showLoginMessage(data.message || "Login failed.");
         return;
       }
 
-      alert("Login successful! Welcome to CENTS.");
       window.location.href = "/dashboard";
     } catch (error) {
-      alert("Unable to connect to the server.");
+      showLoginMessage("Unable to connect to the server.");
       console.error(error);
     }
   });
@@ -233,6 +240,82 @@ function renderSidebarProfile(user) {
   if (emailEl) emailEl.textContent = user.email || "";
   renderAvatarInto(avatarEl, user);
 }
+
+// Cents-styled confirmation modal (replaces browser confirm dialogs).
+let activeConfirmFinish = null;
+
+function customConfirm(message, confirmText = "Confirm", destructive = false) {
+  return new Promise(resolve => {
+    let overlay = document.getElementById("centsConfirmModal");
+
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "centsConfirmModal";
+      overlay.className = "modal-overlay";
+      overlay.hidden = true;
+      overlay.innerHTML =
+        '<div class="modal-card" role="dialog" aria-modal="true">' +
+        '<h3 class="confirm-title">Please confirm</h3>' +
+        '<p class="modal-warning confirm-message"></p>' +
+        '<div class="modal-actions">' +
+        '<button type="button" class="modal-cancel-btn confirm-cancel">Cancel</button>' +
+        '<button type="button" class="confirm-btn confirm-ok"></button>' +
+        "</div></div>";
+      document.body.appendChild(overlay);
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && activeConfirmFinish) {
+          activeConfirmFinish(false);
+        }
+      });
+    }
+
+    const messageEl = overlay.querySelector(".confirm-message");
+    const okBtn = overlay.querySelector(".confirm-ok");
+    const cancelBtn = overlay.querySelector(".confirm-cancel");
+
+    messageEl.textContent = message;
+    okBtn.textContent = confirmText;
+    okBtn.classList.toggle("danger", destructive);
+
+    const finish = value => {
+      overlay.hidden = true;
+      activeConfirmFinish = null;
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+      overlay.onclick = null;
+      resolve(value);
+    };
+
+    activeConfirmFinish = finish;
+    okBtn.onclick = () => finish(true);
+    cancelBtn.onclick = () => finish(false);
+    overlay.onclick = event => {
+      if (event.target === overlay) finish(false);
+    };
+
+    overlay.hidden = false;
+    cancelBtn.focus();
+  });
+}
+
+// Mark in-site link clicks as forward navigation (the page's head script
+// handles back/forward detection, so transitions glide the right way).
+document.addEventListener("click", event => {
+  const link = event.target && event.target.closest
+    ? event.target.closest("a[href]")
+    : null;
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.target === "_blank") return;
+
+  const href = link.getAttribute("href") || "";
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    try {
+      sessionStorage.setItem("centsNavDir", "forward");
+    } catch (error) { /* sessionStorage unavailable */ }
+  }
+});
+
 
 const welcomeUser = document.getElementById("welcomeUser");
 
@@ -502,7 +585,7 @@ if (expenseForm) {
   });
 
   async function deleteExpense(id) {
-    if (!confirm("Are you sure you want to delete this expense?")) return;
+    if (!(await customConfirm("Are you sure you want to delete this expense?", "Delete", true))) return;
 
     try {
       const response = await fetch(`/api/expenses/${id}`, {
@@ -515,11 +598,13 @@ if (expenseForm) {
         throw new Error(data.message || "Could not delete expense");
       }
 
-      alert("Expense deleted successfully!");
+      expenseMessage.textContent = "Expense deleted successfully!";
+      expenseMessage.style.color = "green";
       await loadExpenses();
 
     } catch (error) {
-      alert(error.message);
+      expenseMessage.textContent = error.message;
+      expenseMessage.style.color = "#B76A5B";
       console.error("Delete expense error:", error);
     }
   }
@@ -838,7 +923,7 @@ if (subscriptionForm) {
     if (newCategory === null) return;
 
     if (!categories.includes(newCategory)) {
-      alert("Please enter a valid category.");
+      showSubscriptionMessage("Please enter a valid category.", "error");
       return;
     }
 
@@ -846,7 +931,7 @@ if (subscriptionForm) {
     if (newAmount === null) return;
 
     if (!Number.isFinite(Number(newAmount)) || Number(newAmount) <= 0) {
-      alert("Please enter a valid amount greater than zero.");
+      showSubscriptionMessage("Please enter a valid amount greater than zero.", "error");
       return;
     }
 
@@ -858,7 +943,7 @@ if (subscriptionForm) {
     if (newBillingCycle === null) return;
 
     if (!["Monthly", "Yearly"].includes(newBillingCycle)) {
-      alert("Billing cycle must be Monthly or Yearly.");
+      showSubscriptionMessage("Billing cycle must be Monthly or Yearly.", "error");
       return;
     }
 
@@ -885,7 +970,7 @@ if (subscriptionForm) {
       !validDate(newRenewalDate) ||
       newRenewalDate < newStartDate
     ) {
-      alert("Enter valid dates. Renewal cannot be before the start date.");
+      showSubscriptionMessage("Enter valid dates. Renewal cannot be before the start date.", "error");
       return;
     }
 
@@ -901,7 +986,7 @@ if (subscriptionForm) {
       Number(newReminderDays) < 0 ||
       Number(newReminderDays) > 30
     ) {
-      alert("Reminder days must be a whole number from 0 to 30.");
+      showSubscriptionMessage("Reminder days must be a whole number from 0 to 30.", "error");
       return;
     }
 
@@ -921,7 +1006,7 @@ if (subscriptionForm) {
     };
 
     if (!updatedData.name) {
-      alert("Subscription name cannot be empty.");
+      showSubscriptionMessage("Subscription name cannot be empty.", "error");
       return;
     }
 
@@ -938,18 +1023,18 @@ if (subscriptionForm) {
         throw new Error(data.message || "Could not update subscription");
       }
 
-      alert("Subscription updated successfully!");
+      showSubscriptionMessage("Subscription updated successfully!");
       await loadSubscriptions();
 
     } catch (error) {
-      alert(error.message);
+      showSubscriptionMessage(error.message, "error");
       console.error("Update subscription error:", error);
     }
   }
 
   // UPDATE STATUS
   async function updateSubscriptionStatus(subscription, newStatus) {
-    if (!confirm(`Change ${subscription.name} status to ${newStatus}?`)) {
+    if (!(await customConfirm(`Change ${subscription.name} status to ${newStatus}?`, "Confirm"))) {
       return;
     }
 
@@ -969,14 +1054,14 @@ if (subscriptionForm) {
       await loadSubscriptions();
 
     } catch (error) {
-      alert(error.message);
+      showSubscriptionMessage(error.message, "error");
       console.error("Subscription status error:", error);
     }
   }
 
   // MARK RENEWED (logs an expense and rolls the renewal date forward)
   async function markSubscriptionRenewed(subscription) {
-    if (!confirm(`Mark ${subscription.name} as renewed? This records a payment of ${formatCurrency(subscription.amount)}.`)) {
+    if (!(await customConfirm(`Mark ${subscription.name} as renewed? This records a payment of ${formatCurrency(subscription.amount)}.`, "Mark Renewed"))) {
       return;
     }
 
@@ -995,14 +1080,14 @@ if (subscriptionForm) {
       await loadSubscriptions();
 
     } catch (error) {
-      alert(error.message);
+      showSubscriptionMessage(error.message, "error");
       console.error("Subscription renewal error:", error);
     }
   }
 
   // DELETE SUBSCRIPTION
   async function deleteSubscription(id) {
-    if (!confirm("Are you sure you want to permanently delete this subscription?")) {
+    if (!(await customConfirm("Are you sure you want to permanently delete this subscription?", "Delete", true))) {
       return;
     }
 
@@ -1021,7 +1106,7 @@ if (subscriptionForm) {
       await loadSubscriptions();
 
     } catch (error) {
-      alert(error.message);
+      showSubscriptionMessage(error.message, "error");
       console.error("Delete subscription error:", error);
     }
   }
@@ -1242,7 +1327,7 @@ if (incomeForm) {
     if (newSource === null) return;
 
     if (!sources.includes(newSource)) {
-      alert("Please enter a valid income source.");
+      showIncomeMessage("Please enter a valid income source.", "error");
       return;
     }
 
@@ -1250,7 +1335,7 @@ if (incomeForm) {
     if (newAmount === null) return;
 
     if (!Number.isFinite(Number(newAmount)) || Number(newAmount) <= 0) {
-      alert("Enter a valid amount greater than zero.");
+      showIncomeMessage("Enter a valid amount greater than zero.", "error");
       return;
     }
 
@@ -1265,7 +1350,7 @@ if (incomeForm) {
       !/^\d{4}-\d{2}-\d{2}$/.test(newDate) ||
       Number.isNaN(new Date(`${newDate}T00:00:00`).getTime())
     ) {
-      alert("Please enter a valid date in YYYY-MM-DD format.");
+      showIncomeMessage("Please enter a valid date in YYYY-MM-DD format.", "error");
       return;
     }
 
@@ -1277,7 +1362,7 @@ if (incomeForm) {
     if (newDescription === null) return;
 
     if (!newTitle.trim()) {
-      alert("Income title cannot be empty.");
+      showIncomeMessage("Income title cannot be empty.", "error");
       return;
     }
 
@@ -1302,17 +1387,17 @@ if (incomeForm) {
         throw new Error(data.message || "Could not update income");
       }
 
-      alert("Income updated successfully!");
+      showIncomeMessage("Income updated successfully!");
       await loadIncomes();
 
     } catch (error) {
-      alert(error.message);
+      showIncomeMessage(error.message, "error");
       console.error("Update income error:", error);
     }
   }
 
   async function deleteIncome(id) {
-    if (!confirm("Are you sure you want to delete this income record?")) {
+    if (!(await customConfirm("Are you sure you want to delete this income record?", "Delete", true))) {
       return;
     }
 
@@ -1614,7 +1699,7 @@ if (savingsForm) {
       contribution <= 0 ||
       contribution > remaining
     ) {
-      alert("Enter a valid contribution within the remaining target amount.");
+      showSavingsMessage("Enter a valid contribution within the remaining target amount.", "error");
       return;
     }
 
@@ -1667,7 +1752,7 @@ if (savingsForm) {
     if (newCategory === null) return;
 
     if (!categories.includes(newCategory)) {
-      alert("Please enter a valid savings category.");
+      showSavingsMessage("Please enter a valid savings category.", "error");
       return;
     }
 
@@ -1679,7 +1764,7 @@ if (savingsForm) {
       Number(newTarget) <= 0 ||
       Number(newTarget) < Number(goal.currentAmount)
     ) {
-      alert("Target must be greater than or equal to the current savings.");
+      showSavingsMessage("Target must be greater than or equal to the current savings.", "error");
       return;
     }
 
@@ -1694,7 +1779,7 @@ if (savingsForm) {
       !/^\d{4}-\d{2}-\d{2}$/.test(newDate) ||
       Number.isNaN(new Date(`${newDate}T00:00:00`).getTime())
     ) {
-      alert("Please enter a valid date in YYYY-MM-DD format.");
+      showSavingsMessage("Please enter a valid date in YYYY-MM-DD format.", "error");
       return;
     }
 
@@ -1702,7 +1787,7 @@ if (savingsForm) {
     if (newNotes === null) return;
 
     if (!newTitle.trim()) {
-      alert("Goal title cannot be empty.");
+      showSavingsMessage("Goal title cannot be empty.", "error");
       return;
     }
 
@@ -1739,7 +1824,7 @@ if (savingsForm) {
   // DELETE SAVINGS GOAL
 
   async function deleteSavingsGoal(id) {
-    if (!confirm("Are you sure you want to delete this savings goal?")) {
+    if (!(await customConfirm("Are you sure you want to delete this savings goal?", "Delete", true))) {
       return;
     }
 
@@ -2079,7 +2164,7 @@ if (billForm) {
     if (newCategory === null) return;
 
     if (!categories.includes(newCategory)) {
-      alert("Please enter a valid bill category.");
+      showBillMessage("Please enter a valid bill category.", "error");
       return;
     }
 
@@ -2087,7 +2172,7 @@ if (billForm) {
     if (newAmount === null) return;
 
     if (!Number.isFinite(Number(newAmount)) || Number(newAmount) <= 0) {
-      alert("Enter a valid amount greater than zero.");
+      showBillMessage("Enter a valid amount greater than zero.", "error");
       return;
     }
 
@@ -2102,7 +2187,7 @@ if (billForm) {
       !/^\d{4}-\d{2}-\d{2}$/.test(newDueDate) ||
       Number.isNaN(new Date(`${newDueDate}T00:00:00`).getTime())
     ) {
-      alert("Please enter a valid due date.");
+      showBillMessage("Please enter a valid due date.", "error");
       return;
     }
 
@@ -2114,7 +2199,7 @@ if (billForm) {
     if (newCycle === null) return;
 
     if (!["One-time", "Monthly", "Yearly"].includes(newCycle)) {
-      alert("Please enter a valid billing cycle.");
+      showBillMessage("Please enter a valid billing cycle.", "error");
       return;
     }
 
@@ -2130,7 +2215,7 @@ if (billForm) {
       Number(newReminder) < 0 ||
       Number(newReminder) > 30
     ) {
-      alert("Reminder days must be a whole number from 0 to 30.");
+      showBillMessage("Reminder days must be a whole number from 0 to 30.", "error");
       return;
     }
 
@@ -2138,7 +2223,7 @@ if (billForm) {
     if (newNotes === null) return;
 
     if (!newTitle.trim()) {
-      alert("Bill name cannot be empty.");
+      showBillMessage("Bill name cannot be empty.", "error");
       return;
     }
 
@@ -2178,7 +2263,7 @@ if (billForm) {
   // UPDATE PAYMENT STATUS
 
   async function updateBillStatus(bill, newStatus) {
-    if (!confirm(`Mark "${bill.title}" as ${newStatus}?`)) {
+    if (!(await customConfirm(`Mark "${bill.title}" as ${newStatus}?`, "Confirm"))) {
       return;
     }
 
@@ -2207,7 +2292,7 @@ if (billForm) {
   // DELETE BILL
 
   async function deleteBill(id) {
-    if (!confirm("Are you sure you want to permanently delete this bill?")) {
+    if (!(await customConfirm("Are you sure you want to permanently delete this bill?", "Delete", true))) {
       return;
     }
 
@@ -3412,7 +3497,7 @@ function downloadMonthlyReport() {
   }
 
   async function removeAdditionalEmail(email) {
-    if (!confirm(`Remove ${email} from your account?`)) return;
+    if (!(await customConfirm(`Remove ${email} from your account?`, "Remove", true))) return;
 
     try {
       const response = await fetch("/api/auth/additional-email", {
@@ -4727,7 +4812,7 @@ if (categoryInsightsContainer) {
   }
 
   async function deleteBudget(budget) {
-    if (!confirm(`Delete the ${budget.category} budget for ${budget.month}?`)) {
+    if (!(await customConfirm(`Delete the ${budget.category} budget for ${budget.month}?`, "Delete", true))) {
       return;
     }
 

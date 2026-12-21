@@ -3061,3 +3061,98 @@ button.notification-action:hover {
   color: #91A58E;
   margin-bottom: 22px;
 }
+
+/* Directional page transitions: forward glides in from the right,
+   back navigation from the left. Transform/opacity only, so page
+   content still loads and renders instantly underneath. */
+
+@keyframes centsPageInRight {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes centsPageInLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+html[data-nav-dir="forward"] .dashboard-main,
+html[data-nav-dir="forward"] .main-content,
+html[data-nav-dir="forward"] .auth-layout {
+  animation: centsPageInRight 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+html[data-nav-dir="back"] .dashboard-main,
+html[data-nav-dir="back"] .main-content,
+html[data-nav-dir="back"] .auth-layout {
+  animation: centsPageInLeft 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Button press feedback: button pushes in on click, settles back out. */
+
+button {
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.primary-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.nav-link {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+/* Generic Cents confirmation modal (replaces browser confirm) */
+
+.modal-card h3.confirm-title {
+  color: var(--forest);
+}
+
+.confirm-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--forest);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirm-btn:hover {
+  background: #193A2E;
+}
+
+.confirm-btn.danger {
+  background: #b03a2e;
+}
+
+.confirm-btn.danger:hover {
+  background: #96291e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav-dir="forward"] .dashboard-main,
+  html[data-nav-dir="forward"] .main-content,
+  html[data-nav-dir="forward"] .auth-layout,
+  html[data-nav-dir="back"] .dashboard-main,
+  html[data-nav-dir="back"] .main-content,
+  html[data-nav-dir="back"] .auth-layout {
+    animation: none;
+  }
+
+  button:active,
+  .nav-link:active,
+  .primary-btn:active {
+    transform: none;
+  }
+}
